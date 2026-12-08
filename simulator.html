@@ -36,28 +36,65 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
 .screen{display:none;min-height:100vh;}
 .screen.active{display:flex;flex-direction:column;}
 
-/* ── HOME ── */
-#home{background:var(--navy);color:#fff;align-items:center;justify-content:flex-start;padding:max(40px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px));text-align:center;}
-.home-logo{font-size:36px;margin-bottom:16px;letter-spacing:-1px;font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--amber);}
-.home-title{font-family:'Playfair Display',Georgia,serif;font-size:30px;letter-spacing:-.5px;font-weight:400;line-height:1.15;margin-bottom:6px;}
-.home-sub{font-size:12px;opacity:.45;margin-bottom:20px;letter-spacing:.04em;text-transform:uppercase;font-weight:500;}
-.beta-badge{display:inline-block;background:var(--amber);color:var(--navy);font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:.1em;vertical-align:middle;margin-left:8px;position:relative;top:-3px;}
-.stats-row{display:flex;gap:1px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden;width:100%;max-width:360px;}
-.stat-pill{flex:1;padding:10px 8px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.04);}
-.stat-pill span{font-size:18px;font-weight:700;font-family:'Playfair Display',Georgia,serif;}
-.stat-pill-label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;opacity:.4;font-weight:500;}
-.cta-btn{background:var(--amber);color:var(--navy);border:none;border-radius:6px;padding:14px 44px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Playfair Display',Georgia,serif;letter-spacing:.02em;width:100%;max-width:300px;margin-bottom:28px;transition:opacity .15s;}
-.cta-btn:hover{opacity:.88;}
-/* Finsight score card */
-.finsight-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:18px 20px;margin-bottom:20px;width:100%;max-width:360px;cursor:pointer;transition:background .2s;text-align:left;}
-.finsight-card:hover{background:rgba(255,255,255,.08);}
-.finsight-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.finsight-label{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.4;}
-.finsight-link{font-size:11px;font-weight:500;opacity:.5;letter-spacing:.02em;}
-.finsight-score{font-family:'Playfair Display',Georgia,serif;font-size:52px;font-weight:400;letter-spacing:-2px;line-height:1;color:#fff;}
-.finsight-score-sub{font-size:11px;opacity:.4;margin-top:4px;margin-bottom:14px;font-weight:500;}
-.finsight-bar-wrap{height:2px;background:rgba(255,255,255,.1);overflow:hidden;}
+/* ── HOME — DASHBOARD ── */
+#home{background:var(--navy);color:#fff;align-items:stretch;justify-content:flex-start;padding:0;text-align:left;overflow-y:auto;}
+.home-inner{max-width:480px;margin:0 auto;width:100%;padding:max(28px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:0;}
+
+/* Top bar */
+.home-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+.home-brand{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:400;letter-spacing:.01em;color:var(--amber);}
+.beta-badge{display:inline-block;background:rgba(255,230,0,.15);color:var(--amber);font-size:8px;font-weight:700;padding:2px 7px;border-radius:2px;letter-spacing:.12em;vertical-align:middle;margin-left:8px;border:1px solid rgba(255,230,0,.3);}
+.home-date{font-size:11px;opacity:.35;letter-spacing:.04em;}
+
+/* SVG illustration banner */
+.home-illustration{width:100%;margin-bottom:24px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,rgba(21,101,255,.12),rgba(255,230,0,.06));border:1px solid rgba(255,255,255,.06);}
+.home-illustration svg{display:block;width:100%;height:auto;}
+
+/* Greeting */
+.home-greeting{margin-bottom:24px;}
+.home-greeting-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.35;margin-bottom:4px;}
+.home-greeting-title{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:400;line-height:1.2;color:#fff;}
+.home-greeting-sub{font-size:12px;opacity:.4;margin-top:5px;letter-spacing:.02em;}
+
+/* KPI tile row */
+.kpi-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px;}
+.kpi-tile{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:14px 12px;}
+.kpi-label{font-size:8px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.35;margin-bottom:6px;}
+.kpi-value{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:400;line-height:1;color:#fff;}
+.kpi-value.amber{color:var(--amber);}
+.kpi-sub{font-size:9px;opacity:.35;margin-top:4px;letter-spacing:.02em;}
+
+/* Finsight score card — full width */
+.finsight-card{background:rgba(21,101,255,.12);border:1px solid rgba(21,101,255,.25);border-radius:8px;padding:18px 20px;margin-bottom:20px;cursor:pointer;transition:background .2s;}
+.finsight-card:hover{background:rgba(21,101,255,.18);}
+.finsight-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.finsight-label{font-size:8px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.4;}
+.finsight-link{font-size:11px;opacity:.45;letter-spacing:.02em;}
+.finsight-score{font-family:'Playfair Display',Georgia,serif;font-size:52px;font-weight:400;letter-spacing:-2px;line-height:1;color:var(--amber);}
+.finsight-score-sub{font-size:11px;opacity:.35;margin-top:4px;margin-bottom:14px;}
+.finsight-bar-wrap{height:2px;background:rgba(255,255,255,.08);overflow:hidden;}
 .finsight-bar-fill{height:100%;background:var(--amber);transition:width .8s cubic-bezier(.4,0,.2,1);}
+
+/* CTA */
+.cta-btn{background:var(--amber);color:var(--navy);border:none;border-radius:6px;padding:15px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Playfair Display',Georgia,serif;letter-spacing:.03em;width:100%;margin-bottom:28px;transition:opacity .15s;text-align:center;}
+.cta-btn:hover{opacity:.88;}
+
+/* Career badge */
+.career-title-badge{background:rgba(255,230,0,.1);color:var(--amber);font-size:10px;font-weight:600;padding:4px 12px;border-radius:3px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,230,0,.2);display:inline-block;margin-bottom:20px;}
+
+/* Practice areas list */
+.home-themes{width:100%;}
+.ht-label{font-size:8px;font-weight:600;letter-spacing:.14em;opacity:.3;text-transform:uppercase;margin-bottom:12px;}
+.ht-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:opacity .15s;}
+.ht-row:hover{opacity:.7;}
+.ht-row:last-child{border-bottom:none;}
+.ht-emoji{font-size:15px;width:22px;text-align:center;opacity:.7;}
+.ht-info{flex:1;}
+.ht-name{font-size:13px;font-weight:500;letter-spacing:.01em;}
+.ht-meta{font-size:10px;opacity:.3;margin-top:2px;}
+.free-tag{background:rgba(255,230,0,.15);color:var(--amber);font-size:8px;font-weight:700;padding:2px 8px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,230,0,.25);}
+.lock-tag{font-size:12px;opacity:.25;}
+.price-tag{font-size:11px;font-weight:500;color:var(--amber);opacity:.6;}
 /* ── DOSSIER SCREEN ── */
 #dossier{padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));background:var(--bg);}
 .dossier-wrap{max-width:620px;margin:0 auto;width:100%;}
@@ -226,7 +263,6 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
 .xp-toast{position:fixed;top:66px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--amber);color:var(--navy);font-weight:700;font-size:13px;padding:7px 18px;border-radius:5px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:999;white-space:nowrap;letter-spacing:.01em;}
 .xp-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 /* Career title on home */
-.home-title-row{display:flex;flex-direction:column;align-items:center;gap:5px;margin-bottom:6px;}
 .career-title-badge{background:var(--navy);color:var(--amber);font-size:11px;font-weight:600;padding:3px 12px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;font-family:'Playfair Display',Georgia,serif;}
 /* Promotion overlay */
 #promo-overlay{position:fixed;inset:0;background:rgba(15,25,35,.8);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;}
@@ -265,33 +301,162 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
   </div>
 </div>
 
-<!-- ══ HOME ══ -->
+<!-- ══ HOME — DASHBOARD ══ -->
 <div class="screen active" id="home">
-  <div class="home-logo">📊</div>
-  <div class="home-title-row">
-    <div class="home-title">Fininsight <span class="beta-badge">BETA</span></div>
-    <div class="career-title-badge" id="h-title-badge">📋 Finance Analyst</div>
+<div class="home-inner">
+
+  <!-- Top bar -->
+  <div class="home-topbar">
+    <div class="home-brand">Fininsight <span class="beta-badge">BETA</span></div>
+    <div class="home-date" id="h-today-date"></div>
   </div>
-  <div class="home-sub">Finance + Insight</div>
-  <div class="stats-row">
-    <div class="stat-pill">🔥 <span id="h-streak">0</span> streak</div>
-    <div class="stat-pill">❤️ <span id="h-hearts">5</span> lives</div>
+
+  <!-- SVG illustration: analyst at desk -->
+  <div class="home-illustration">
+    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" aria-label="Finance analyst at desk">
+      <defs>
+        <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0a0f2e"/>
+          <stop offset="100%" style="stop-color:#0d1540"/>
+        </linearGradient>
+        <linearGradient id="screen-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#1565ff;stop-opacity:.3"/>
+          <stop offset="100%" style="stop-color:#0a0f2e;stop-opacity:.8"/>
+        </linearGradient>
+        <linearGradient id="chart-line" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#ffe600"/>
+          <stop offset="100%" style="stop-color:#00e5ff"/>
+        </linearGradient>
+      </defs>
+      <!-- Background -->
+      <rect width="480" height="160" fill="url(#bg-grad)"/>
+      <!-- Desk surface -->
+      <rect x="40" y="118" width="400" height="6" rx="2" fill="#1a2060" opacity=".9"/>
+      <!-- Desk legs -->
+      <rect x="60" y="124" width="8" height="28" rx="2" fill="#141b4d"/>
+      <rect x="412" y="124" width="8" height="28" rx="2" fill="#141b4d"/>
+
+      <!-- Left monitor -->
+      <rect x="58" y="52" width="130" height="68" rx="4" fill="#0d1540" stroke="#1565ff" stroke-width="1" opacity=".9"/>
+      <rect x="58" y="52" width="130" height="68" rx="4" fill="url(#screen-grad)" opacity=".6"/>
+      <!-- Monitor stand -->
+      <rect x="116" y="118" width="14" height="8" rx="1" fill="#141b4d"/>
+      <rect x="108" y="122" width="30" height="4" rx="1" fill="#141b4d"/>
+      <!-- Left screen: bar chart -->
+      <text x="66" y="66" font-family="monospace" font-size="6" fill="#ffe600" opacity=".5">REVENUE YTD</text>
+      <rect x="66" y="90" width="14" height="20" rx="1" fill="#1565ff" opacity=".6"/>
+      <rect x="84" y="82" width="14" height="28" rx="1" fill="#1565ff" opacity=".7"/>
+      <rect x="102" y="76" width="14" height="34" rx="1" fill="#1565ff" opacity=".8"/>
+      <rect x="120" y="70" width="14" height="40" rx="1" fill="#ffe600" opacity=".8"/>
+      <rect x="138" y="85" width="10" height="25" rx="1" fill="#00e5ff" opacity=".6"/>
+      <!-- Trend line on left screen -->
+      <polyline points="73,88 91,80 109,74 127,67 148,78" stroke="url(#chart-line)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+      <!-- Right monitor (larger, primary) -->
+      <rect x="210" y="38" width="170" height="82" rx="4" fill="#0d1540" stroke="#ffe600" stroke-width="1" opacity=".9"/>
+      <rect x="210" y="38" width="170" height="82" rx="4" fill="url(#screen-grad)" opacity=".5"/>
+      <!-- Monitor stand -->
+      <rect x="288" y="118" width="14" height="8" rx="1" fill="#141b4d"/>
+      <rect x="280" y="122" width="30" height="4" rx="1" fill="#141b4d"/>
+      <!-- Right screen: dashboard grid -->
+      <text x="218" y="52" font-family="monospace" font-size="6" fill="#ffe600" opacity=".6">FININSIGHT DASHBOARD</text>
+      <!-- KPI tiles on right screen -->
+      <rect x="218" y="58" width="48" height="28" rx="2" fill="#1565ff" opacity=".2" stroke="#1565ff" stroke-width=".5"/>
+      <text x="223" y="68" font-family="monospace" font-size="5" fill="#7a98ff" opacity=".8">SCORE</text>
+      <text x="223" y="80" font-family="Georgia,serif" font-size="10" fill="#fff" opacity=".9">847</text>
+
+      <rect x="272" y="58" width="48" height="28" rx="2" fill="#ffe600" opacity=".1" stroke="#ffe600" stroke-width=".5"/>
+      <text x="277" y="68" font-family="monospace" font-size="5" fill="#ffe600" opacity=".7">STREAK</text>
+      <text x="277" y="80" font-family="Georgia,serif" font-size="10" fill="#ffe600" opacity=".9">12🔥</text>
+
+      <rect x="326" y="58" width="46" height="28" rx="2" fill="#00e5ff" opacity=".1" stroke="#00e5ff" stroke-width=".5"/>
+      <text x="331" y="68" font-family="monospace" font-size="5" fill="#00e5ff" opacity=".7">ACCURACY</text>
+      <text x="331" y="80" font-family="Georgia,serif" font-size="10" fill="#00e5ff" opacity=".9">78%</text>
+
+      <!-- Sparkline on right screen -->
+      <polyline points="218,100 234,94 250,97 266,88 282,91 298,84 314,87 330,80 346,83 362,76 372,78" stroke="#ffe600" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="372" cy="78" r="2.5" fill="#ffe600"/>
+
+      <!-- Keyboard -->
+      <rect x="130" y="112" width="80" height="8" rx="2" fill="#111b52" stroke="#1a2060" stroke-width=".5"/>
+      <rect x="133" y="114" width="6" height="2" rx=".5" fill="#1a2060"/>
+      <rect x="141" y="114" width="6" height="2" rx=".5" fill="#1a2060"/>
+      <rect x="149" y="114" width="6" height="2" rx=".5" fill="#1a2060"/>
+      <rect x="157" y="114" width="6" height="2" rx=".5" fill="#1a2060"/>
+      <rect x="165" y="114" width="6" height="2" rx=".5" fill="#1a2060"/>
+      <rect x="173" y="114" width="6" height="2" rx=".5" fill="#1a2060"/>
+      <rect x="181" y="114" width="6" height="2" rx=".5" fill="#1a2060"/>
+      <rect x="189" y="114" width="18" height="2" rx=".5" fill="#1a2060"/>
+      <!-- Mouse -->
+      <rect x="216" y="110" width="16" height="10" rx="4" fill="#111b52" stroke="#1a2060" stroke-width=".5"/>
+      <line x1="224" y1="110" x2="224" y2="116" stroke="#1a2060" stroke-width=".5"/>
+
+      <!-- Person silhouette -->
+      <circle cx="400" cy="68" r="14" fill="#1a2060" stroke="#1565ff" stroke-width="1"/>
+      <!-- Face highlights -->
+      <circle cx="395" cy="64" r="2" fill="#ffe600" opacity=".5"/>
+      <circle cx="405" cy="64" r="2" fill="#ffe600" opacity=".5"/>
+      <!-- Shirt/body -->
+      <path d="M 382 115 Q 382 95 400 90 Q 418 95 418 115 Z" fill="#1565ff" opacity=".4"/>
+      <path d="M 390 90 L 400 100 L 410 90" fill="#ffe600" opacity=".3"/>
+      <!-- Arms -->
+      <line x1="382" y1="100" x2="365" y2="112" stroke="#1a2060" stroke-width="5" stroke-linecap="round"/>
+      <line x1="418" y1="100" x2="435" y2="112" stroke="#1a2060" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Ambient glow dots -->
+      <circle cx="30" cy="30" r="20" fill="#1565ff" opacity=".06"/>
+      <circle cx="460" cy="140" r="25" fill="#ffe600" opacity=".05"/>
+      <circle cx="195" cy="20" r="15" fill="#00e5ff" opacity=".05"/>
+    </svg>
   </div>
+
+  <!-- Greeting + career badge -->
+  <div class="home-greeting">
+    <div class="home-greeting-label">Your Dashboard</div>
+    <div class="home-greeting-title" id="h-greeting-title">Good morning.</div>
+    <div class="career-title-badge" id="h-title-badge" style="margin-top:10px;">📋 Finance Analyst</div>
+  </div>
+
+  <!-- KPI tiles -->
+  <div class="kpi-row">
+    <div class="kpi-tile">
+      <div class="kpi-label">Streak</div>
+      <div class="kpi-value amber" id="h-streak">0</div>
+      <div class="kpi-sub">days</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Accuracy</div>
+      <div class="kpi-value" id="h-accuracy">—</div>
+      <div class="kpi-sub">correct</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Scenarios</div>
+      <div class="kpi-value" id="h-scenarios">0</div>
+      <div class="kpi-sub">done</div>
+    </div>
+  </div>
+
   <!-- Finsight Score Card -->
   <div class="finsight-card" onclick="show('dossier')">
     <div class="finsight-top">
-      <div class="finsight-label">Your Finsight</div>
+      <div class="finsight-label">Finsight Score</div>
       <div class="finsight-link">View Dossier →</div>
     </div>
     <div class="finsight-score" id="h-finsight-score">0</div>
     <div class="finsight-score-sub" id="h-finsight-sub">Start answering to build your score</div>
     <div class="finsight-bar-wrap"><div class="finsight-bar-fill" id="h-finsight-bar" style="width:0%"></div></div>
   </div>
-  <button class="cta-btn" onclick="show('themes')">Your New Brief</button>
+
+  <!-- CTA -->
+  <button class="cta-btn" onclick="show('themes')">Your New Brief →</button>
+
+  <!-- Practice areas -->
   <div class="home-themes">
-    <div class="ht-label">Your Practice Areas</div>
+    <div class="ht-label">Practice Areas</div>
     <div id="home-theme-list"></div>
   </div>
+
+</div><!-- /home-inner -->
 </div>
 
 <!-- ══ DOSSIER ══ -->
@@ -2745,10 +2910,41 @@ function getFinsightSub(score){
 
 function refreshStats(){
   var score = calcFinsight();
+  // KPI tiles
   document.getElementById('h-streak').textContent=S.streak;
-  document.getElementById('h-hearts').textContent=S.hearts;
+  // accuracy across all answers
+  var totalA=0,totalC=0;
+  THEMES.forEach(function(t){
+    var tp=S.themeProgress[t.id]||{};
+    t.modules.forEach(function(m){
+      var mp=tp[m.id]||{};
+      if(mp.answers){mp.answers.forEach(function(a){totalA++;if(a.correct)totalC++;});}
+    });
+  });
+  var accEl=document.getElementById('h-accuracy');
+  if(accEl) accEl.textContent=totalA>0?Math.round(totalC/totalA*100)+'%':'—';
+  // scenarios done
+  var scenEl=document.getElementById('h-scenarios');
+  if(scenEl){
+    var scens=0;
+    THEMES.forEach(function(t){var tp=S.themeProgress[t.id]||{};t.modules.forEach(function(m){if((tp[m.id]||{}).done)scens++;});});
+    scenEl.textContent=scens;
+  }
+  // title badge & greeting
   var titleEl=document.getElementById('h-title-badge');
-  if(titleEl) titleEl.textContent=getTitle(S.xp).label;
+  if(titleEl) titleEl.textContent='📋 '+getTitle(S.xp).label;
+  var greetEl=document.getElementById('h-greeting-title');
+  if(greetEl){
+    var h=new Date().getHours();
+    var salut=h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.';
+    greetEl.textContent=salut;
+  }
+  // today date
+  var dateEl=document.getElementById('h-today-date');
+  if(dateEl){
+    var d=new Date();
+    dateEl.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  }
   // Finsight card
   var scoreEl=document.getElementById('h-finsight-score');
   if(scoreEl) scoreEl.textContent=score;
