@@ -1,0 +1,23 @@
+[build]
+  publish = "."
+
+# Beta — full access (share with beta testers)
+[[redirects]]
+  from = "/beta"
+  to = "/beta.html"
+  status = 200
+
+# Essentials — Theme 1 only (LinkedIn / public)
+[[redirects]]
+  from = "/free"
+  to = "/essentials.html"
+  status = 200
+
+# Root → beta by default (change to essentials for public launch)
+[[redirects]]
+  from = "/"
+  to = "/beta.html"
+  status = 200
+
+[functions]
+  directory = "netlify/functions"

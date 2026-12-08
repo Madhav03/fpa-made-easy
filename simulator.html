@@ -44,6 +44,8 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
 .home-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
 .home-brand{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:400;letter-spacing:.01em;color:var(--amber);}
 .beta-badge{display:inline-block;background:rgba(255,230,0,.15);color:var(--amber);font-size:8px;font-weight:700;padding:2px 7px;border-radius:2px;letter-spacing:.12em;vertical-align:middle;margin-left:8px;border:1px solid rgba(255,230,0,.3);}
+.essentials-badge{display:inline-block;background:rgba(0,229,255,.1);color:var(--teal);font-size:8px;font-weight:700;padding:2px 7px;border-radius:2px;letter-spacing:.12em;vertical-align:middle;margin-left:8px;border:1px solid rgba(0,229,255,.25);}
+.mode-badge-hidden{display:none;}
 .home-date{font-size:11px;opacity:.35;letter-spacing:.04em;}
 
 
@@ -304,7 +306,7 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
 
   <!-- Top bar -->
   <div class="home-topbar">
-    <div class="home-brand">Fininsight <span class="beta-badge">BETA</span></div>
+    <div class="home-brand">Fininsight <span class="beta-badge" id="mode-badge">BETA</span></div>
     <div class="home-date" id="h-today-date"></div>
   </div>
 
@@ -481,9 +483,13 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
 
 <script>
 // ════════════════════════════════════════
-//  BETA MODE — set false when paywall goes live
+//  APP MODE
+//  'beta'       — full access, BETA badge (this file)
+//  'essentials' — Theme 1 only, paywall on rest, no badge
+//  'pro'        — paid access via Gumroad key
 // ════════════════════════════════════════
-var BETA_MODE = true; // full access for beta testers
+var APP_MODE = 'beta'; // <-- change this per deployment
+var BETA_MODE = (APP_MODE === 'beta');
 
 // ════════════════════════════════════════
 //  DATA — THEMES & MODULES
@@ -3273,6 +3279,23 @@ function toast(msg){
 // ════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════
+
+// Apply APP_MODE UI
+(function applyMode(){
+  var badge = document.getElementById('mode-badge');
+  if(!badge) return;
+  if(APP_MODE === 'beta'){
+    badge.className = 'beta-badge';
+    badge.textContent = 'BETA';
+  } else if(APP_MODE === 'essentials'){
+    badge.className = 'essentials-badge';
+    badge.textContent = 'FREE';
+  } else {
+    // pro — no badge
+    badge.className = 'mode-badge-hidden';
+  }
+})();
+
 buildHomeThemes();
 buildThemeCards();
 refreshStats();
