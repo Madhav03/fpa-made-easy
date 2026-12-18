@@ -488,8 +488,9 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
 //  'essentials' — Theme 1 only, paywall on rest, no badge
 //  'pro'        — paid access via Gumroad key
 // ════════════════════════════════════════
-var APP_MODE = 'beta'; // <-- change this per deployment
-var BETA_MODE = (APP_MODE === 'beta');
+var APP_MODE = 'free'; // 'free' = public, everything open | 'beta' | 'essentials' | 'pro'
+var BETA_MODE = (APP_MODE === 'beta' || APP_MODE === 'free'); // full access
+var IS_FREE = (APP_MODE === 'free');
 
 // ════════════════════════════════════════
 //  DATA — THEMES & MODULES
@@ -2970,7 +2971,8 @@ function buildHomeThemes(){
     html+='<div class="ht-emoji">'+t.emoji+'</div>';
     html+='<div class="ht-info"><div class="ht-name">'+t.label+'</div>';
     html+='<div class="ht-meta">'+t.modules.length+' scenarios</div></div>';
-    if(t.free) html+='<span class="free-tag">FREE</span>';
+    if(IS_FREE){ /* everything open — no tags */ }
+    else if(t.free) html+='<span class="free-tag">FREE</span>';
     else if(S.unlocked[t.id]) html+='<span class="price-tag">✓ UNLOCKED</span>';
     else html+='<span class="lock-tag">🔒</span>';
     html+='</div>';
@@ -2997,8 +2999,8 @@ function buildThemeCards(){
   THEMES.forEach(function(t){
     var p=getThemeProgress(t);
     var pct=t.modules.reduce(function(a,m){return a+m.q;},0)>0 ? Math.round(p.done/t.modules.reduce(function(a,m){return a+m.q;},0)*100) : 0;
-    var unlocked=t.free||S.unlocked[t.id];
-    var badgeHtml=t.free?'<div class="tc-badge badge-free">FREE</div>':
+    var unlocked=IS_FREE||t.free||S.unlocked[t.id];
+    var badgeHtml=IS_FREE?'':t.free?'<div class="tc-badge badge-free">FREE</div>':
                   (S.unlocked[t.id]?'<div class="tc-badge badge-done">✓ Unlocked</div>':
                   '<div class="tc-badge badge-price">₹'+t.price+'</div>');
     html+='<div class="theme-card'+(unlocked?'':' locked')+'" style="--tc:'+t.color+'" onclick="openTheme(\''+t.id+'\')">';
@@ -3291,7 +3293,7 @@ function toast(msg){
     badge.className = 'essentials-badge';
     badge.textContent = 'FREE';
   } else {
-    // pro — no badge
+    // free / pro — no badge
     badge.className = 'mode-badge-hidden';
   }
 })();
