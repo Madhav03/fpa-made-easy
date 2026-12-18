@@ -23,7 +23,7 @@ Built with vanilla HTML/CSS/JS — zero dependencies, runs entirely in the brows
 
 ## Usage
 
-Open `simulator.html` directly in any modern browser. No server required.
+Open `index.html` directly in any modern browser. No server required.
 
 ## Tech
 

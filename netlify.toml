@@ -1,8 +1,0 @@
-[build]
-  publish = "."
-
-# Public free release — serve the simulator at the root URL
-[[redirects]]
-  from = "/"
-  to = "/simulator.html"
-  status = 200
