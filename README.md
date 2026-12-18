@@ -23,7 +23,7 @@ Built with vanilla HTML/CSS/JS — zero dependencies, runs entirely in the brows
 
 ## Usage
 
-Open `index.html` directly in any modern browser. No server required.
+Open `fininsight.html` directly in any modern browser. No server required.
 
 ## Tech
 
