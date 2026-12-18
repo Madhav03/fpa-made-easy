@@ -282,6 +282,20 @@ h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;}
 .pw-back{background:none;border:none;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;font-family:'Playfair Display',Georgia,serif;}
 .pw-price{font-family:'Playfair Display',Georgia,serif;font-size:38px;font-weight:400;color:var(--amber);}
 .pw-allaccess strong{color:var(--amber);}
+/* Practice area cards */
+.home-themes{max-width:none;}
+.pa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pa-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--pc,var(--amber));border-radius:8px;padding:14px 14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px;min-width:0;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent;}
+.pa-card:hover{background:rgba(255,255,255,.08);transform:translateY(-2px);}
+.pa-card:active{transform:translateY(0);}
+.pa-top{display:flex;align-items:center;justify-content:space-between;}
+.pa-emoji{font-size:22px;line-height:1;}
+.pa-pct{font-size:10px;font-weight:600;letter-spacing:.06em;opacity:.45;}
+.pa-name{font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:600;line-height:1.25;text-wrap:balance;}
+.pa-meta{font-size:10px;opacity:.4;margin-top:auto;}
+.pa-bar{height:2px;background:rgba(255,255,255,.1);overflow:hidden;}
+.pa-bar>div{height:100%;background:var(--pc,var(--amber));}
+@media(max-width:340px){.pa-grid{grid-template-columns:1fr;}}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
 .pop{animation:pop .25s ease;}
 </style>
@@ -2737,6 +2751,7 @@ function show(id){
   window.scrollTo(0,0);
   refreshStats();
   if(id==='dossier') buildDossier();
+  if(id==='home') buildHomeThemes();
 }
 
 // Achievement lines per module (performance-review voice)
@@ -2838,7 +2853,7 @@ function refreshStats(){
   }
   // title badge & greeting
   var titleEl=document.getElementById('h-title-badge');
-  if(titleEl) titleEl.textContent='📋 '+getTitle(S.xp).label;
+  if(titleEl) titleEl.textContent=getTitle(S.xp).label;
   var greetEl=document.getElementById('h-greeting-title');
   if(greetEl){
     var h=new Date().getHours();
@@ -2964,19 +2979,23 @@ function exportDossier(){
 // ════════════════════════════════════════
 function buildHomeThemes(){
   var el=document.getElementById('home-theme-list');
-  var html='';
+  var html='<div class="pa-grid">';
   THEMES.forEach(function(t){
-    var progress=getThemeProgress(t);
-    html+='<div class="ht-row" onclick="openTheme(\''+t.id+'\')">';
-    html+='<div class="ht-emoji">'+t.emoji+'</div>';
-    html+='<div class="ht-info"><div class="ht-name">'+t.label+'</div>';
-    html+='<div class="ht-meta">'+t.modules.length+' scenarios</div></div>';
-    if(IS_FREE){ /* everything open — no tags */ }
-    else if(t.free) html+='<span class="free-tag">FREE</span>';
-    else if(S.unlocked[t.id]) html+='<span class="price-tag">✓ UNLOCKED</span>';
-    else html+='<span class="lock-tag">🔒</span>';
+    var p=getThemeProgress(t);
+    var pct=p.total>0?Math.round(p.done/p.total*100):0;
+    var tag='';
+    if(!IS_FREE){
+      if(t.free) tag=' · FREE';
+      else if(!S.unlocked[t.id]&&!BETA_MODE) tag=' · 🔒';
+    }
+    html+='<div class="pa-card" style="--pc:'+t.color+'" onclick="openTheme(\''+t.id+'\')">';
+    html+='<div class="pa-top"><div class="pa-emoji">'+t.emoji+'</div><div class="pa-pct">'+pct+'%</div></div>';
+    html+='<div class="pa-name">'+t.label+'</div>';
+    html+='<div class="pa-meta">'+t.modules.length+(t.modules.length===1?' scenario':' scenarios')+tag+'</div>';
+    html+='<div class="pa-bar"><div style="width:'+pct+'%"></div></div>';
     html+='</div>';
   });
+  html+='</div>';
   el.innerHTML=html;
 }
 
